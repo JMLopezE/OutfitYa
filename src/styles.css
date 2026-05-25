@@ -1,1 +1,73 @@
-/* You can add global styles to this file, and also import other style files */
+/* Fondo general */
+body {
+  background-color: #F8FAFC;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #0F172A;
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5 {
+  color: #1E3A5F;
+  font-weight: bold;
+}
+
+/* Botones */
+.btn-primary {
+  background-color: #1E3A5F;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #2C4A6B;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Navbar */
+.navbar {
+  background-color: #1E3A5F !important;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-link {
+  color: white !important;
+  margin-left: 10px;
+}
+
+.nav-link:hover {
+  color: #D9E2EC !important;
+}
+
+/* Footer */
+footer {
+  background-color: #1E3A5F;
+  color: white;
+}
+
+/* Banner */
+.hero-section {
+  background: linear-gradient(
+    to right,
+    #1E3A5F,
+    #5C6B7A
+  );
+
+  color: white;
+  padding: 80px 20px;
+  border-radius: 20px;
+}

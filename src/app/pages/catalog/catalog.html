@@ -1,0 +1,63 @@
+
+<section class="catalogo">
+  <div class="container">
+
+    <div class="encabezado-catalogo">
+      <span class="etiqueta">DESCUBRE TU ESTILO</span>
+      <h1>Nuestra colección</h1>
+      <p>Encuentra las prendas ideales para ti.</p>
+    </div>
+
+    <div class="filtros">
+      <button
+        type="button"
+        class="filtro"
+        [class.seleccionado]="categoriaSeleccionada === 'Todas'"
+        (click)="seleccionarCategoria('Todas')">
+        Todas
+      </button>
+
+      <button
+        *ngFor="let categoria of categorias"
+        type="button"
+        class="filtro"
+        [class.seleccionado]="categoriaSeleccionada === categoria"
+        (click)="seleccionarCategoria(categoria)">
+        {{ categoria }}
+      </button>
+    </div>
+
+    <div class="resultado">
+      <p>
+        {{ productosFiltrados.length }}
+        prendas encontradas
+      </p>
+    </div>
+
+    <div class="row g-4" *ngIf="productosFiltrados.length > 0; else sinProductos">
+      <div
+        class="col-12 col-sm-6 col-lg-3"
+        *ngFor="let producto of productosFiltrados">
+
+        <app-product-card [producto]="producto">
+        </app-product-card>
+
+      </div>
+    </div>
+
+    <ng-template #sinProductos>
+      <div class="sin-productos">
+        <h3>No encontramos prendas</h3>
+        <p>Prueba seleccionando otra categoría.</p>
+        <button
+          type="button"
+          class="filtro seleccionado"
+          (click)="seleccionarCategoria('Todas')">
+          Ver todas las prendas
+        </button>
+      </div>
+    </ng-template>
+
+  </div>
+</section>
+

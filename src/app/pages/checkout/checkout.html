@@ -1,0 +1,112 @@
+
+<section class="container py-5">
+  <h1 class="mb-2">Finalizar compra</h1>
+  <p class="text-secondary mb-4">
+    Completa tus datos para registrar tu pedido en OutfitYa.
+  </p>
+
+  <div *ngIf="cartService.carrito().length === 0 && !confirmacion"
+       class="alert alert-info">
+    Tu carrito está vacío.
+    <a routerLink="/catalog">Volver al catálogo</a>
+  </div>
+
+  <div *ngIf="confirmacion" class="alert alert-success">
+    <h2>¡Pedido registrado!</h2>
+    <p>{{ confirmacion }}</p>
+    <p>
+      Número de pedido:
+      <strong>{{ numeroPedido }}</strong>
+    </p>
+    <p>Tu pedido quedó pendiente de confirmación del pago.</p>
+    <a routerLink="/catalog" class="btn btn-primary">
+      Seguir comprando
+    </a>
+  </div>
+
+  <div class="row g-4"
+       *ngIf="cartService.carrito().length > 0 && !confirmacion">
+
+    <div class="col-lg-7">
+      <div class="card p-4">
+        <h2 class="h4 mb-3">Datos de entrega</h2>
+
+        <form #formulario="ngForm" (ngSubmit)="finalizarCompra()">
+
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre completo</label>
+            <input id="nombre" name="nombre" class="form-control"
+              [(ngModel)]="cliente.nombre"
+              required maxlength="100">
+          </div>
+
+          <div class="mb-3">
+            <label for="correo" class="form-label">Correo electrónico</label>
+            <input id="correo" name="correo" type="email"
+              class="form-control" [(ngModel)]="cliente.correo"
+              required email maxlength="150">
+          </div>
+
+          <div class="mb-3">
+            <label for="telefono" class="form-label">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel"
+              class="form-control" [(ngModel)]="cliente.telefono"
+              required maxlength="30">
+          </div>
+
+          <div class="mb-3">
+            <label for="direccion" class="form-label">
+              Dirección de entrega
+            </label>
+            <textarea id="direccion" name="direccion"
+              class="form-control" rows="3"
+              [(ngModel)]="cliente.direccion"
+              required maxlength="250"></textarea>
+          </div>
+
+          <p *ngIf="error" class="alert alert-danger" role="alert">
+            {{ error }}
+          </p>
+
+          <button type="submit" class="btn btn-primary w-100"
+            [disabled]="formulario.invalid || enviando">
+            {{ enviando ? 'Registrando pedido...' : 'Confirmar pedido' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card p-4">
+        <h2 class="h4 mb-3">Resumen del pedido</h2>
+
+        <div *ngFor="let item of cartService.carrito()"
+             class="d-flex justify-content-between gap-3 mb-3">
+          <div>
+            <strong>{{ item.producto.nombre }}</strong>
+            <div class="text-secondary small">
+              Talla: {{ item.talla }} · Cantidad: {{ item.cantidad }}
+            </div>
+          </div>
+          <span class="text-nowrap">
+            {{ item.producto.precio * item.cantidad
+              | currency:'COP':'symbol-narrow':'1.0-0' }}
+          </span>
+        </div>
+
+        <hr>
+
+        <h3 class="h5 text-end">
+          Total:
+          {{ cartService.total()
+            | currency:'COP':'symbol-narrow':'1.0-0' }}
+        </h3>
+
+        <a routerLink="/cart" class="btn btn-outline-secondary mt-3">
+          Volver al carrito
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+

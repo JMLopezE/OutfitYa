@@ -1,0 +1,47 @@
+
+<div class="login-page">
+  <div class="login-card">
+    <a routerLink="/" class="logo">OutfitYa</a>
+
+    <div class="icono-admin">♙</div>
+
+    <h1>Acceso administrador</h1>
+    <p class="descripcion">
+      Ingresa tus credenciales para gestionar los pedidos.
+    </p>
+
+    <form (ngSubmit)="iniciarSesion()" #formulario="ngForm">
+      <label for="correo">Correo electrónico</label>
+      <input
+        id="correo"
+        type="email"
+        name="correo"
+        [(ngModel)]="correo"
+        placeholder="Correo del administrador"
+        autocomplete="username"
+        required
+      />
+
+      <label for="password">Contraseña</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Ingresa tu contraseña"
+        autocomplete="current-password"
+        required
+      />
+
+      <p class="error" *ngIf="mensajeError">
+        {{ mensajeError }}
+      </p>
+
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+
+    <a routerLink="/" class="volver">Volver a la tienda</a>
+  </div>
+</div>

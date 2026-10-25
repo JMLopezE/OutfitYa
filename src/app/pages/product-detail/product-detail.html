@@ -1,0 +1,83 @@
+
+<section class="detalle container">
+
+  <!-- Estado de carga -->
+  <div *ngIf="cargando" class="text-center py-5">
+    <p>Cargando información del producto...</p>
+  </div>
+
+  <!-- Producto encontrado -->
+  <div *ngIf="!cargando && producto" class="row g-5">
+
+    <div class="col-md-6">
+      <div class="imagen-producto">
+        <img
+          [src]="producto.imagen"
+          [alt]="producto.nombre">
+      </div>
+    </div>
+
+    <div class="col-md-6 informacion-producto">
+
+      <a routerLink="/catalog" class="volver">
+        ← Volver al catálogo
+      </a>
+
+      <span class="categoria">{{ producto.categoria }}</span>
+
+      <h1>{{ producto.nombre }}</h1>
+
+      <p class="precio">
+        {{ producto.precio | currency:'COP':'symbol-narrow':'1.0-0' }}
+      </p>
+
+      <p class="descripcion">
+        {{ producto.descripcion }}
+      </p>
+
+      <div class="selector-tallas">
+        <h3>Selecciona tu talla</h3>
+
+        <div class="tallas">
+          <button
+            *ngFor="let talla of producto.tallas"
+            type="button"
+            class="talla"
+            [class.seleccionada]="tallaSeleccionada === talla"
+            (click)="seleccionarTalla(talla)">
+            {{ talla }}
+          </button>
+        </div>
+      </div>
+
+      <p *ngIf="mensaje" class="mensaje" role="status">
+        {{ mensaje }}
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="agregarAlCarrito()">
+        Agregar al carrito
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Producto no encontrado -->
+  <div
+    *ngIf="!cargando && !producto"
+    class="no-encontrado">
+
+    <h2>Producto no encontrado</h2>
+
+    <p>La prenda que buscas no está disponible.</p>
+
+    <a routerLink="/catalog" class="btn-comprar">
+      Volver al catálogo
+    </a>
+
+  </div>
+
+</section>
+

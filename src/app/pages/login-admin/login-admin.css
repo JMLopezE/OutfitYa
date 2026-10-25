@@ -1,0 +1,108 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #edf2f7, #dce6f0);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(31, 48, 70, 0.12);
+}
+
+.logo {
+  display: block;
+  margin-bottom: 28px;
+  color: #243b53;
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.icono-admin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #e8eef5;
+  color: #243b53;
+  font-size: 32px;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #243b53;
+  font-size: 24px;
+  text-align: center;
+}
+
+.descripcion {
+  margin-bottom: 28px;
+  color: #64748b;
+  line-height: 1.5;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  color: #334155;
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 2px solid #8ba9c8;
+  border-color: #496b91;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #243b53;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.error {
+  margin-top: 14px;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.volver {
+  display: block;
+  margin-top: 22px;
+  color: #496b91;
+  text-align: center;
+  text-decoration: none;
+}

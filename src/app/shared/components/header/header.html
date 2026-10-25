@@ -1,0 +1,60 @@
+
+
+<header class="encabezado">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+      <a class="navbar-brand logo" routerLink="/" (click)="cerrarMenu()">
+        Outfit<span>Ya</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        aria-label="Abrir o cerrar menú"
+        [attr.aria-expanded]="menuAbierto"
+        (click)="alternarMenu()">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="navbar-collapse" [class.show]="menuAbierto">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link"
+               routerLink="/"
+               routerLinkActive="activo"
+               [routerLinkActiveOptions]="{exact: true}"
+               (click)="cerrarMenu()">
+              Inicio
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link"
+               routerLink="/catalog"
+               routerLinkActive="activo"
+               (click)="cerrarMenu()">
+              Catálogo
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link"
+               routerLink="/virtual-fitting-room"
+               routerLinkActive="activo"
+               (click)="cerrarMenu()">
+              Probador virtual
+            </a>
+          </li>
+        </ul>
+
+        <a class="btn btn-carrito"
+           routerLink="/cart"
+           (click)="cerrarMenu()">
+          🛍 Carrito
+        </a>
+      </div>
+
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,80 @@
+
+.encabezado {
+  background-color: #34495e;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.logo span {
+  color: #a9c7df;
+}
+
+.navbar-nav {
+  gap: 15px;
+}
+
+.nav-link {
+  color: #e8edf2;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.activo {
+  color: #a9c7df;
+}
+
+.btn-carrito {
+  background-color: #a9c7df;
+  color: #263746;
+  border-radius: 25px;
+  padding: 9px 18px;
+  font-weight: 600;
+}
+
+.btn-carrito:hover {
+  background-color: #ffffff;
+  color: #263746;
+}
+
+.contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #34495e;
+  color: white;
+  border-radius: 50%;
+  min-width: 22px;
+  height: 22px;
+  font-size: 0.8rem;
+  margin-left: 5px;
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    display: none;
+    padding: 15px 0;
+  }
+
+  .navbar-collapse.show {
+    display: block;
+  }
+
+  .navbar-nav {
+    gap: 5px;
+    margin-bottom: 15px;
+  }
+
+  .btn-carrito {
+    display: inline-block;
+  }
+}

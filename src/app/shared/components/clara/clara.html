@@ -1,0 +1,106 @@
+
+<!-- Botón flotante de Clara -->
+<button
+  type="button"
+  class="clara-boton-flotante"
+  (click)="alternarChat()"
+  [attr.aria-expanded]="chatAbierto"
+  aria-label="Abrir o cerrar el chat de Clara">
+
+  <span class="clara-icono">C</span>
+  <span class="clara-texto-boton">
+    {{ chatAbierto ? 'Cerrar Clara' : '¿Necesitas ayuda?' }}
+  </span>
+</button>
+
+<!-- Ventana del chat -->
+<div class="clara-widget" *ngIf="chatAbierto">
+
+  <div class="clara-header">
+    <div class="clara-avatar">C</div>
+
+    <div class="clara-info">
+      <h3>Clara</h3>
+      <span>Asesora virtual de OutfitYa</span>
+      <small>● Disponible para ayudarte</small>
+    </div>
+
+    <button
+      type="button"
+      class="clara-cerrar"
+      (click)="alternarChat()"
+      aria-label="Cerrar chat">
+      ×
+    </button>
+  </div>
+
+  <div class="clara-mensajes">
+
+    <div
+      *ngFor="let mensaje of mensajes"
+      class="mensaje"
+      [ngClass]="mensaje.autor">
+
+      <span class="mensaje-texto">{{ mensaje.texto }}</span>
+
+      <!-- Productos recomendados -->
+      <div
+        class="clara-productos"
+        *ngIf="mensaje.productos?.length">
+
+        
+<article
+  class="clara-producto"
+  *ngFor="let producto of mensaje.productos">
+
+  <img
+    [src]="producto.imagen"
+    [alt]="producto.nombre"
+    class="clara-producto-imagen"
+    loading="lazy">
+
+  <div class="clara-producto-info">
+    <strong>{{ producto.nombre }}</strong>
+
+    <p class="clara-producto-precio">
+      {{ producto.precio | currency:'COP':'symbol-narrow':'1.0-0':'es-CO' }}
+    </p>
+
+    <small *ngIf="producto.tallas.length > 0">
+      Tallas: {{ producto.tallas.join(', ') }}
+    </small>
+
+    <a
+      class="clara-boton-detalle"
+      [routerLink]="['/product', producto.id]"
+      (click)="alternarChat()">
+      Ver detalle
+    </a>
+  </div>
+
+</article>
+
+
+    </div>
+  </div>
+
+  <form class="clara-formulario" (ngSubmit)="enviarMensaje()">
+
+    <input
+      type="text"
+      name="mensajeUsuario"
+      [(ngModel)]="mensajeUsuario"
+      placeholder="Pregúntale algo a Clara..."
+      autocomplete="off">
+
+    <button type="submit" aria-label="Enviar mensaje">
+      Enviar
+    </button>
+
+  </form>
+
+  <div class="clara-pie">
+    Tu estilo, tu elección 💙
+  </div>
+
+</div>

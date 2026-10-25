@@ -1,0 +1,115 @@
+<div class="container py-5">
+  <h2 class="mb-4">Mi carrito de compras</h2>
+
+  <div *ngIf="cartService.carrito().length === 0"
+       class="text-center py-5">
+    <h4>Tu carrito está vacío</h4>
+    <p>¡Encuentra tus prendas favoritas en OutfitYa!</p>
+
+    <a routerLink="/catalog" class="btn btn-primary">
+      Ir al catálogo
+    </a>
+  </div>
+
+  <div *ngIf="cartService.carrito().length > 0">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Prenda</th>
+            <th>Talla</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of cartService.carrito()">
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <img
+                  [src]="item.producto.imagen"
+                  [alt]="item.producto.nombre"
+                  class="imagen-carrito">
+
+                <span>{{ item.producto.nombre }}</span>
+              </div>
+            </td>
+
+            <td>{{ item.talla }}</td>
+
+            <td>{{ item.producto.precio | currency:'COP':'symbol-narrow':'1.0-0' }}</td>
+
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <button
+                  class="btn btn-outline-secondary btn-sm"
+                  type="button"
+                  (click)="cambiarCantidad(
+                    item.producto.id,
+                    item.talla,
+                    item.cantidad - 1
+                  )">
+                  −
+                </button>
+
+                <span>{{ item.cantidad }}</span>
+
+                <button
+                  class="btn btn-outline-secondary btn-sm"
+                  type="button"
+                  (click)="cambiarCantidad(
+                    item.producto.id,
+                    item.talla,
+                    item.cantidad + 1
+                  )">
+                  +
+                </button>
+              </div>
+            </td>
+
+            <td>
+              {{ item.producto.precio * item.cantidad
+                | currency:'COP':'symbol-narrow':'1.0-0' }}
+            </td>
+
+            <td>
+              <button
+                class="btn btn-outline-danger btn-sm"
+                type="button"
+                (click)="eliminar(item.producto.id, item.talla)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex flex-column align-items-end mt-4">
+      <h4>
+        Total:
+        {{ cartService.total()
+          | currency:'COP':'symbol-narrow':'1.0-0' }}
+      </h4>
+
+      <button
+        type="button"
+        class="btn btn-outline-danger mt-2"
+        (click)="vaciarCarrito()">
+        Vaciar carrito
+      </button>
+
+      <a routerLink="/catalog" class="btn btn-primary mt-3">
+        Seguir comprando
+      </a>
+
+      <a routerLink="/checkout" class="btn btn-success mt-3">
+        Finalizar compra
+      </a>
+    </div>
+  </div>
+</div>
+

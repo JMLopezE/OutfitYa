@@ -1,0 +1,145 @@
+
+<div class="admin-page">
+
+  <header class="admin-header">
+    <div>
+      <span class="admin-label">OUTFITYA · ADMINISTRACIÓN</span>
+      <h1>Gestión de pedidos</h1>
+      <p>Consulta y administra los pedidos de tus clientes.</p>
+    </div>
+
+    <div class="orders-counter">
+      <span class="counter-number">{{ pedidos.length }}</span>
+      <span class="counter-label">Pedidos registrados</span>
+    </div>
+  </header>
+
+  <div class="error-message" *ngIf="error">
+    <strong>Atención:</strong> {{ error }}
+  </div>
+
+  <section class="loading-state" *ngIf="cargando">
+    <div class="spinner"></div>
+    <p>Cargando pedidos...</p>
+  </section>
+
+  <section
+    class="empty-state"
+    *ngIf="!cargando && !error && pedidos.length === 0"
+  >
+    <div class="empty-icon">📦</div>
+    <h2>No hay pedidos todavía</h2>
+    <p>Cuando tus clientes realicen compras, aparecerán aquí.</p>
+  </section>
+
+  <section class="orders-section" *ngIf="!cargando && pedidos.length > 0">
+
+    <div class="section-heading">
+      <div>
+        <h2>Pedidos recibidos</h2>
+        <p>Revisa la información y actualiza el estado de cada compra.</p>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="orders-table">
+
+        <thead>
+          <tr>
+            <th>Pedido</th>
+            <th>Cliente</th>
+            <th>Productos</th>
+            <th>Total</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let pedido of pedidos; trackBy: trackPedido">
+
+            <td>
+              <span class="order-id">
+                #{{ pedido._id.slice(-6).toUpperCase() }}
+              </span>
+            </td>
+
+            <td>
+              <div class="customer-info">
+                <strong>{{ pedido.cliente.nombre }}</strong>
+                <span>{{ pedido.cliente.correo }}</span>
+                <span>{{ pedido.cliente.telefono }}</span>
+                <small>{{ pedido.cliente.direccion }}</small>
+              </div>
+            </td>
+
+            <td>
+              <div class="product-list">
+                <div
+                  class="product-item"
+                  *ngFor="let producto of pedido.productos"
+                >
+                  <strong>{{ producto.nombre }}</strong>
+                  <span>
+                    Talla: {{ producto.talla }} ·
+                    Cantidad: {{ producto.cantidad }}
+                  </span>
+                  <small>
+                    {{ producto.precio * producto.cantidad
+                      | currency:'COP':'symbol':'1.0-0' }}
+                  </small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <strong class="order-total">
+                {{ pedido.total | currency:'COP':'symbol':'1.0-0' }}
+              </strong>
+            </td>
+
+            <td>
+              <span class="order-date">
+                {{ pedido.createdAt | date:'dd/MM/yyyy HH:mm' }}
+              </span>
+            </td>
+
+            <td>
+              
+              <select
+                class="status-select"
+                [class.status-pendiente]="pedido.estado === 'pendiente'"
+                [class.status-preparacion]="pedido.estado === 'confirmado'"
+                [class.status-enviado]="pedido.estado === 'enviado'"
+                [class.status-entregado]="pedido.estado === 'entregado'"
+                [class.status-cancelado]="pedido.estado === 'cancelado'"
+                [ngModel]="pedido.estado"
+                (ngModelChange)="cambiarEstado(pedido, $event)"
+                [attr.aria-label]="'Estado del pedido ' + pedido._id"
+              >
+                <option value="pendiente">Pendiente</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="enviado">Enviado</option>
+                <option value="entregado">Entregado</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+  </section>
+
+  <footer class="admin-footer">
+    <span>OutfitYa</span>
+    <span>Panel de administración de pedidos</span>
+  </footer>
+
+</div>
+
+
+

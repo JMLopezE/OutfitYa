@@ -1,0 +1,128 @@
+
+<!-- Banner principal -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-text">
+        <span class="etiqueta">NUEVA TEMPORADA</span>
+
+        <h1>Tu estilo, tu esencia, <span>OutfitYa</span></h1>
+
+        <p>
+          Encuentra prendas que reflejen tu personalidad.
+          Renueva tu armario y descubre un estilo hecho para ti.
+        </p>
+
+        <p class="eslogan">
+          Más que comprar, es probar tu estilo.
+        </p>
+
+        <a routerLink="/catalog" class="btn btn-principal">
+          Explorar colección
+        </a>
+      </div>
+
+      <div class="col-lg-6 hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80"
+          alt="Personas descubriendo prendas de moda">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Beneficios -->
+<section class="beneficios container">
+  <div class="row text-center g-4">
+    <div class="col-md-4">
+      <div class="beneficio">
+        <span>👗</span>
+        <h3>Estilo para ti</h3>
+        <p>Prendas para diferentes gustos y ocasiones.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="beneficio">
+        <span>🛍️</span>
+        <h3>Compra fácil</h3>
+        <p>Encuentra tus prendas favoritas en un solo lugar.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="beneficio">
+        <span>✨</span>
+        <h3>Descubre tu look</h3>
+        <p>Explora nuevas combinaciones y tendencias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Productos destacados -->
+<section class="productos container">
+  <div class="titulo-seccion">
+    <span>PARA TI</span>
+    <h2>Productos destacados</h2>
+    <p>Descubre algunas de nuestras prendas favoritas.</p>
+  </div>
+
+  <div class="row g-4">
+    
+    <div *ngIf="cargando" class="text-center py-4">
+      Cargando productos...
+    </div>
+
+    <div *ngIf="error" class="alert alert-warning">
+      {{ error }}
+    </div>
+
+    <div *ngIf="!cargando && !error && productos.length === 0"
+        class="text-center py-4">
+      Todavía no hay productos disponibles.
+    </div>
+
+    <div *ngIf="!cargando && !error && productos.length > 0"
+        class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-3"
+          *ngFor="let producto of productos">
+
+        <app-product-card [producto]="producto">
+        </app-product-card>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="text-center mt-5">
+    <a routerLink="/catalog" class="btn btn-secundario">
+      Ver todo el catálogo
+    </a>
+  </div>
+</section>
+
+<!-- Probador virtual -->
+<section class="probador">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="etiqueta">EXPERIENCIA OUTFITYA</span>
+        <h2>Prueba un estilo nuevo</h2>
+        <p>
+          Explora nuestra propuesta de probador virtual y descubre
+          una nueva forma de imaginar tus próximos looks.
+        </p>
+        <a routerLink="/virtual-fitting-room" class="btn btn-principal">
+          Conocer el probador virtual
+        </a>
+      </div>
+
+      <div class="col-lg-5 text-center">
+        <div class="icono-probador">👚</div>
+      </div>
+    </div>
+  </div>
+</section>

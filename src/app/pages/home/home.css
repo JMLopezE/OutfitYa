@@ -1,0 +1,168 @@
+
+.hero {
+  background: #edf2f6;
+  padding: 65px 0;
+}
+
+.hero-text {
+  padding: 25px;
+}
+
+.etiqueta {
+  display: inline-block;
+  color: #58758e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  color: #34495e;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: #789bb8;
+}
+
+.hero-text > p {
+  color: #657582;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.eslogan {
+  font-weight: 600;
+  font-style: italic;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.btn-principal,
+.btn-secundario {
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 13px 23px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-principal {
+  background: #34495e;
+  color: white;
+  border: 1px solid #34495e;
+}
+
+.btn-principal:hover {
+  background: #253746;
+  color: white;
+}
+
+.beneficios {
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+.beneficio {
+  height: 100%;
+  padding: 25px 15px;
+  border: 1px solid #e2e8ed;
+  border-radius: 12px;
+}
+
+.beneficio > span {
+  font-size: 2rem;
+}
+
+.beneficio h3 {
+  color: #34495e;
+  font-size: 1.15rem;
+  margin-top: 15px;
+}
+
+.beneficio p {
+  color: #74818c;
+  margin-bottom: 0;
+}
+
+.productos {
+  padding-top: 40px;
+  padding-bottom: 70px;
+}
+
+.titulo-seccion {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.titulo-seccion > span {
+  color: #789bb8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.titulo-seccion h2,
+.probador h2 {
+  color: #34495e;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.titulo-seccion p,
+.probador p {
+  color: #74818c;
+}
+
+.btn-secundario {
+  color: #34495e;
+  border: 1px solid #34495e;
+}
+
+.btn-secundario:hover {
+  background: #34495e;
+  color: white;
+}
+
+.probador {
+  background: #edf2f6;
+  padding: 60px 0;
+}
+
+.icono-probador {
+  font-size: 8rem;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: 35px 0;
+  }
+
+  .hero-text {
+    padding: 15px 10px 30px;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .titulo-seccion h2,
+  .probador h2 {
+    font-size: 1.7rem;
+  }
+
+  .probador {
+    padding: 40px 0;
+  }
+}

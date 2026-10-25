@@ -1,0 +1,218 @@
+
+<div class="tryon-page">
+
+  <header class="tryon-header">
+    <div>
+      <span class="eyebrow">OUTFITYA EXPERIENCE</span>
+      <h1>Tu estilo, en 3D</h1>
+      <p>Explora las prendas de nuestra tienda y descubre tu estilo.</p>
+    </div>
+  </header>
+
+  <div class="tryon-layout">
+
+    <!-- VISOR 3D -->
+    <section class="viewer-card">
+      <div class="viewer-toolbar">
+        <span class="live-indicator">VISOR 3D</span>
+
+        <button
+          type="button"
+          class="reset-button"
+          (click)="restablecerVista()">
+          Restablecer vista
+        </button>
+      </div>
+
+      <div #visor3d class="viewer-3d"></div>
+
+      <p class="viewer-help">
+        Arrastra para girar el modelo y utiliza la rueda del ratón
+        para acercar o alejar.
+      </p>
+    </section>
+
+    <!-- CONTROLES -->
+    <aside class="controls-card">
+
+      <!-- MODELO -->
+      <section class="control-group">
+        <h2>01. Elige tu modelo</h2>
+
+        <div class="choice-buttons">
+          <button
+            type="button"
+            [class.selected]="modelo === 'femenino'"
+            (click)="cambiarModelo('femenino')">
+            Femenino
+          </button>
+
+          <button
+            type="button"
+            [class.selected]="modelo === 'masculino'"
+            (click)="cambiarModelo('masculino')">
+            Masculino
+          </button>
+        </div>
+      </section>
+
+      <!-- PRODUCTOS REALES -->
+      <section class="control-group">
+        <h2>02. Elige una prenda del catálogo</h2>
+
+        <p *ngIf="cargandoProductos">
+          Cargando productos...
+        </p>
+
+        <p *ngIf="errorProductos" class="error-message">
+          {{ errorProductos }}
+        </p>
+
+        <p *ngIf="!cargandoProductos && !errorProductos && productos.length === 0">
+          No hay productos disponibles en el catálogo.
+        </p>
+
+        <label for="producto">Producto disponible</label>
+
+        <select
+          id="producto"
+          [value]="productoSeleccionado?.id || ''"
+          (change)="seleccionarProducto($any($event.target).value)"
+          [disabled]="cargandoProductos || productos.length === 0">
+
+          <option value="" disabled>Selecciona una prenda</option>
+
+          <option
+            *ngFor="let producto of productos"
+            [value]="producto.id">
+            {{ producto.nombre }} — {{ producto.categoria }}
+          </option>
+        </select>
+      </section>
+
+      <!-- INFORMACIÓN DEL PRODUCTO -->
+      <section
+        class="selected-product"
+        *ngIf="productoSeleccionado as producto">
+
+        <img
+          *ngIf="producto.imagen"
+          [src]="obtenerImagen(producto.imagen)"
+          [alt]="producto.nombre"
+          class="product-image">
+
+        <div class="product-information">
+          <span class="product-category">
+            {{ producto.categoria }}
+          </span>
+
+          <h3>{{ producto.nombre }}</h3>
+
+          <p class="product-price">
+            {{ producto.precio | currency:'COP':'symbol-narrow':'1.0-0':'es-CO' }}
+          </p>
+
+          <p class="product-description">
+            {{ producto.descripcion }}
+          </p>
+
+          <div class="size-list" *ngIf="producto.tallas.length > 0">
+            <span class="size-title">Tallas disponibles</span>
+
+            <div class="size-options">
+              <span *ngFor="let talla of producto.tallas">
+                {{ talla }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLOR -->
+      <section class="control-group">
+        <h2>03. Personaliza el color</h2>
+
+        <div class="color-options">
+          <button
+            type="button"
+            class="color-swatch azul"
+            aria-label="Azul"
+            (click)="cambiarColor('#466D9D')">
+          </button>
+
+          <button
+            type="button"
+            class="color-swatch negro"
+            aria-label="Negro"
+            (click)="cambiarColor('#263449')">
+          </button>
+
+          <button
+            type="button"
+            class="color-swatch beige"
+            aria-label="Beige"
+            (click)="cambiarColor('#C6A782')">
+          </button>
+
+          <button
+            type="button"
+            class="color-swatch rojo"
+            aria-label="Rojo"
+            (click)="cambiarColor('#B84A50')">
+          </button>
+        </div>
+      </section>
+
+      
+<section class="control-group">
+  <h2>04. Personaliza el color del pantalón</h2>
+
+  <div class="color-options">
+    <button
+      type="button"
+      class="color-swatch negro"
+      aria-label="Pantalón negro"
+      (click)="cambiarColorPantalon('#263449')">
+    </button>
+
+    <button
+      type="button"
+      class="color-swatch azul"
+      aria-label="Pantalón azul"
+      (click)="cambiarColorPantalon('#34465d')">
+    </button>
+
+    <button
+      type="button"
+      class="color-swatch beige"
+      aria-label="Pantalón beige"
+      (click)="cambiarColorPantalon('#C6A782')">
+    </button>
+
+    <button
+      type="button"
+      class="color-swatch rojo"
+      aria-label="Pantalón rojo"
+      (click)="cambiarColorPantalon('#B84A50')">
+    </button>
+  </div>
+</section>
+
+
+      <!-- AVISO -->
+      <div class="tryon-note">
+        <strong>Vista previa virtual</strong>
+        <p>
+          El modelo 3D es ilustrativo. La imagen, las tallas y
+          la descripción corresponden al producto seleccionado.
+          La figura aún no reproduce el corte exacto de cada prenda.
+        </p>
+      </div>
+
+      <p class="status-message" aria-live="polite">
+        {{ mensaje }}
+      </p>
+
+    </aside>
+  </div>
+</div>

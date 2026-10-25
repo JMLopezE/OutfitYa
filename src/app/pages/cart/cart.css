@@ -1,0 +1,25 @@
+
+.imagen-carrito {
+  width: 70px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+table {
+  background-color: white;
+}
+
+h2 {
+  color: #34495e;
+}
+
+.btn-primary {
+  background-color: #34495e;
+  border-color: #34495e;
+}
+
+.btn-primary:hover {
+  background-color: #263747;
+  border-color: #263747;
+}

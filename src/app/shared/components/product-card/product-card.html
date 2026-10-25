@@ -1,0 +1,33 @@
+
+<article class="tarjeta-producto">
+
+  <a
+    class="enlace-producto"
+    [routerLink]="['/product', producto.id]"
+    [attr.aria-label]="'Ver detalles de ' + producto.nombre">
+
+    <div class="imagen-producto">
+      <img
+        [src]="producto.imagen"
+        [alt]="producto.nombre"
+        loading="lazy">
+    </div>
+
+    <div class="informacion-producto">
+      <span class="categoria">{{ producto.categoria }}</span>
+      <h3>{{ producto.nombre }}</h3>
+      <p class="precio">
+        {{ producto.precio | currency:'COP':'symbol-narrow':'1.0-0' }}
+      </p>
+    </div>
+  </a>
+
+  <button
+    type="button"
+    class="btn-detalle"
+    [routerLink]="['/product', producto.id]">
+    Ver producto
+  </button>
+
+</article>
+

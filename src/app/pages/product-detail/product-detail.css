@@ -1,0 +1,151 @@
+
+.detalle {
+  padding-top: 55px;
+  padding-bottom: 70px;
+  min-height: 70vh;
+}
+
+.imagen-producto {
+  background: #edf2f6;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.imagen-producto img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  display: block;
+}
+
+.informacion-producto {
+  padding-top: 10px;
+}
+
+.volver {
+  display: inline-block;
+  color: #58758e;
+  text-decoration: none;
+  margin-bottom: 35px;
+}
+
+.volver:hover {
+  color: #263746;
+}
+
+.categoria {
+  display: block;
+  color: #789bb8;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.informacion-producto h1 {
+  color: #34495e;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+}
+
+.precio {
+  color: #34495e;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+.descripcion {
+  color: #74818c;
+  line-height: 1.8;
+}
+
+.selector-tallas {
+  margin-top: 30px;
+}
+
+.selector-tallas h3 {
+  font-size: 1rem;
+  color: #34495e;
+  font-weight: 700;
+}
+
+.tallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.talla {
+  min-width: 48px;
+  height: 45px;
+  border: 1px solid #ccd6df;
+  border-radius: 8px;
+  background: white;
+  color: #34495e;
+  cursor: pointer;
+}
+
+.talla:hover,
+.talla.seleccionada {
+  background: #34495e;
+  border-color: #34495e;
+  color: white;
+}
+
+.btn-comprar {
+  display: inline-block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px 20px;
+  background: #34495e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-comprar:hover {
+  background: #253746;
+  color: white;
+}
+
+.mensaje {
+  margin-top: 15px;
+  color: #58758e;
+}
+
+.nota {
+  margin-top: 20px;
+  color: #74818c;
+  text-align: center;
+  font-style: italic;
+}
+
+.no-encontrado {
+  padding: 70px 15px;
+  text-align: center;
+}
+
+.no-encontrado h2 {
+  color: #34495e;
+}
+
+@media (max-width: 767px) {
+  .detalle {
+    padding-top: 30px;
+  }
+
+  .imagen-producto img {
+    height: 380px;
+  }
+
+  .volver {
+    margin-bottom: 25px;
+  }
+}
